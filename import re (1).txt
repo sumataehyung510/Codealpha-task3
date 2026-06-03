@@ -1,0 +1,20 @@
+import re
+
+print("===== Email Extractor =====")
+
+text = input("Enter a sentence with email addresses: ")
+
+emails = re.findall(r'[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}', text)
+
+if emails:
+    print("\nExtracted Email Addresses:")
+    for email in emails:
+        print(email)
+
+    with open("emails.txt", "w") as file:
+        for email in emails:
+            file.write(email + "\n")
+
+    print("\nEmails saved in emails.txt")
+else:
+    print("\nNo email addresses found.")
